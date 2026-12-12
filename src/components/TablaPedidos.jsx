@@ -1,10 +1,3 @@
-// src/components/TablaPedidos.jsx
-// Tabla de pedidos usada en DOS pantallas, según la prop "modo":
-//   modo="cliente"  -> "Mis pedidos" (solo ve los suyos y puede cancelar)
-//   modo="operador" -> panel del operador (además avanza el estado)
-// Cada pedido es una fila; sus ítems van como lista dentro de la fila.
-//
-// Props: pedidos, modo, onAvanzar(id), onCancelarItem(id, indice), onCancelarPedido(id)
 import Table from 'react-bootstrap/Table';
 import Badge from 'react-bootstrap/Badge';
 import Button from 'react-bootstrap/Button';
@@ -19,7 +12,12 @@ const COLOR_ESTADO = {
 };
 
 function EtiquetaEstado({ estado }) {
-  return <Badge bg={COLOR_ESTADO[estado]} text={estado === ESTADOS.PENDIENTE || estado === ESTADOS.EN_CAMINO ? 'dark' : undefined}>{estado}</Badge>;
+  const textoOscuro = estado === ESTADOS.PENDIENTE || estado === ESTADOS.EN_CAMINO;
+  return (
+    <Badge bg={COLOR_ESTADO[estado]} text={textoOscuro ? 'dark' : undefined}>
+      {estado}
+    </Badge>
+  );
 }
 
 export default function TablaPedidos({
@@ -33,7 +31,6 @@ export default function TablaPedidos({
 }) {
   const esOperador = modo === 'operador' || modo === 'admin';
 
-  // Toda cancelación pide confirmación antes de ejecutarse
   const confirmar = (texto, accion) => {
     if (window.confirm(texto)) {
       accion();
@@ -97,7 +94,18 @@ export default function TablaPedidos({
               </td>
               <td>{formatearPesos(calcularTotalPedido(pedido))}</td>
               <td><EtiquetaEstado estado={pedido.estado} /></td>
-              {onVerDetalle && <td><Button size="sm" variant="outline-primary" disabled={procesando} onClick={() => onVerDetalle(pedido.id)}>Ver detalle</Button></td>}
+              {onVerDetalle && (
+                <td>
+                  <Button
+                    size="sm"
+                    variant="outline-primary"
+                    disabled={procesando}
+                    onClick={() => onVerDetalle(pedido.id)}
+                  >
+                    Ver detalle
+                  </Button>
+                </td>
+              )}
               {esOperador && onAvanzar && (
                 <td>
                   {siguiente ? (

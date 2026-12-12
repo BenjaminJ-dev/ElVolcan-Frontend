@@ -1,6 +1,3 @@
-// src/components/FormularioRegistro.jsx
-// Registro de clientes nuevos. Valida cada campo y guarda al cliente;
-// después lleva al login para que inicie sesión con la cuenta creada.
 import { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import Form from 'react-bootstrap/Form';
@@ -47,8 +44,15 @@ export default function FormularioRegistro() {
       return;
     }
 
-    try { await registrarCliente({ nombre, usuario, password: datos.password }); }
-    catch (error) { mostrarMensaje(error.response?.status === 409 ? 'Ese nombre de usuario ya está en uso, elige otro.' : 'No se pudo crear la cuenta. Comprueba el servidor.', 'error'); return; }
+    try {
+      await registrarCliente({ nombre, usuario, password: datos.password });
+    } catch (error) {
+      const mensaje = error.response?.status === 409
+        ? 'Ese nombre de usuario ya está en uso, elige otro.'
+        : 'No se pudo crear la cuenta. Comprueba el servidor.';
+      mostrarMensaje(mensaje, 'error');
+      return;
+    }
 
     mostrarMensaje('Cuenta creada correctamente. Serás redirigido para iniciar sesión...', 'exito');
     // Pequeña espera para alcanzar a leer el aviso

@@ -1,15 +1,20 @@
-// src/components/Carrito.jsx
-// Muestra los ítems del carrito, permite editar su cantidad o quitarlos, y
-// confirmar el pedido. Es un componente "tonto": no guarda estado propio,
-// todo lo recibe por props y avisa a la página con funciones.
-//
-// Props: items, total, cantidadTotal, maximo, onEditar, onQuitar, onConfirmar
 import Table from 'react-bootstrap/Table';
 import Button from 'react-bootstrap/Button';
 import { formatearPesos } from '../constantes';
 
-export default function Carrito({ items, total, cantidadTotal, maximo, onEditar, onQuitar, onConfirmar, procesando = false, productosDisponibles = null }) {
-  const hayNoDisponibles = productosDisponibles?.length >= 0 && items.some(item => !productosDisponibles.some(p => p.id === item.cilindro));
+export default function Carrito({
+  items,
+  total,
+  cantidadTotal,
+  maximo,
+  onEditar,
+  onQuitar,
+  onConfirmar,
+  procesando = false,
+  productosDisponibles = null,
+}) {
+  const hayNoDisponibles = productosDisponibles?.length >= 0
+    && items.some(item => !productosDisponibles.some(producto => producto.id === item.cilindro));
   return (
     <section className="bg-white p-4 rounded border">
       <h2 className="h4">Tu carrito</h2>
@@ -29,13 +34,19 @@ export default function Carrito({ items, total, cantidadTotal, maximo, onEditar,
           </thead>
           <tbody>
             {items.map((item) => {
-              const vigente = productosDisponibles?.find(p => p.id === item.cilindro);
-              const producto = productosDisponibles ? (vigente ?? { nombre: `Producto ${item.cilindro} no disponible` }) : { nombre: item.nombre ?? item.cilindro };
+              const vigente = productosDisponibles?.find(producto => producto.id === item.cilindro);
+              const producto = productosDisponibles
+                ? (vigente ?? { nombre: `Producto ${item.cilindro} no disponible` })
+                : { nombre: item.nombre ?? item.cilindro };
               return (
                 <tr key={item.cilindro}>
                   <td>
                     {producto.nombre}
-                    <div className="text-muted small">{vigente || !productosDisponibles ? `${formatearPesos(item.precioUnitario)} c/u` : 'Sin precio vigente'}</div>
+                    <div className="text-muted small">
+                      {vigente || !productosDisponibles
+                        ? `${formatearPesos(item.precioUnitario)} c/u`
+                        : 'Sin precio vigente'}
+                    </div>
                   </td>
                   <td className="text-nowrap">
                     <Button
@@ -58,7 +69,11 @@ export default function Carrito({ items, total, cantidadTotal, maximo, onEditar,
                       +
                     </Button>
                   </td>
-                  <td>{vigente || !productosDisponibles ? formatearPesos(item.cantidad * item.precioUnitario) : '—'}</td>
+                  <td>
+                    {vigente || !productosDisponibles
+                      ? formatearPesos(item.cantidad * item.precioUnitario)
+                      : '—'}
+                  </td>
                   <td>
                     <Button
                       size="sm"

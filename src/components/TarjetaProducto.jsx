@@ -1,6 +1,3 @@
-// src/components/TarjetaProducto.jsx
-// Tarjeta de un cilindro en el catálogo. Recibe el producto y qué hacer
-// al presionar "Comprar" por props.
 import Card from 'react-bootstrap/Card';
 import Button from 'react-bootstrap/Button';
 import imagenCilindro from '../assets/cilindro-gas.svg';
@@ -12,7 +9,7 @@ export default function TarjetaProducto({ producto, onComprar }) {
       <Card.Img
         variant="top"
         src={imagenCilindro}
-        alt={`Cilindro de gas ${producto.nombre}`}
+        alt=""
         className="p-3 imagen-producto"
       />
       <Card.Body className="d-flex flex-column">

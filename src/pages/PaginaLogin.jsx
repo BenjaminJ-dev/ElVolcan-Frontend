@@ -1,5 +1,3 @@
-// src/pages/PaginaLogin.jsx  (ruta: /login)
-// Punto de entrada del sitio: solo dos opciones, ingresar o ir a registrarse.
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';

@@ -1,6 +1,3 @@
-// src/components/FormularioLogin.jsx
-// Formulario de inicio de sesión. Valida los campos y, si las credenciales
-// son correctas, guarda la sesión (la página de login redirige según el rol).
 import { useState } from 'react';
 import Form from 'react-bootstrap/Form';
 import Button from 'react-bootstrap/Button';
@@ -27,8 +24,14 @@ export default function FormularioLogin() {
       return;
     }
 
-    try { iniciarSesion(await autenticar(nombreUsuario, password)); }
-    catch (error) { mostrarMensaje(error.response?.status === 401 ? 'Usuario o contraseña incorrectos.' : 'No se pudo conectar con el servidor.', 'error'); }
+    try {
+      iniciarSesion(await autenticar(nombreUsuario, password));
+    } catch (error) {
+      const mensaje = error.response?.status === 401
+        ? 'Usuario o contraseña incorrectos.'
+        : 'No se pudo conectar con el servidor.';
+      mostrarMensaje(mensaje, 'error');
+    }
   };
 
   return (

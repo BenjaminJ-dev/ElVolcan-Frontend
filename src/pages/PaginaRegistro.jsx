@@ -1,4 +1,3 @@
-// src/pages/PaginaRegistro.jsx  (ruta: /registro)
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';

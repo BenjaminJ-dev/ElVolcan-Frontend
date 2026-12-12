@@ -39,17 +39,14 @@ export default function PaginaPedido() {
     return () => { vigente = false; };
   }, []);
 
-  // Si se llega desde "Comprar" en productos, viene ?cilindro=5KG
   const [parametros] = useSearchParams();
   const cilindroInicial = parametros.get('cilindro') ?? '';
 
-  // El nombre se prellena con el de la sesión; el resto lo escribe el cliente
   const [entrega, setEntrega] = useState({ nombre: sesion?.nombre ?? '', telefono: '', direccion: '' });
   useEffect(() => { if (sesion?.nombre) setEntrega(actual => actual.nombre ? actual : { ...actual, nombre: sesion.nombre }); }, [sesion?.nombre]);
   const cambiarEntrega = (campo, valor) =>
     setEntrega((actual) => ({ ...actual, [campo]: valor }));
 
-  // Los errores del carrito (máximo, cantidad inválida...) se avisan en el banner
   const avisarSiHayError = (resultado) => {
     if (!resultado.ok) {
       mostrarMensaje(resultado.error, 'error');

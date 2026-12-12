@@ -1,13 +1,3 @@
-// src/components/FormularioPedido.jsx
-// Datos de entrega + selector de cilindro y cantidad. No crea el pedido:
-// solo AGREGA ítems al carrito (la página decide qué hacer con cada dato).
-//
-// Props:
-//   entrega          -> { nombre, telefono, direccion } (estado en la página)
-//   onCambiarEntrega -> (campo, valor) => void
-//   onAgregar        -> (cilindro, cantidad) => { ok } (agrega al carrito)
-//   cilindroInicial  -> cilindro preseleccionado (viene de "Comprar")
-//   maximo           -> máximo de cilindros por pedido
 import { useState } from 'react';
 import Form from 'react-bootstrap/Form';
 import Button from 'react-bootstrap/Button';
@@ -28,7 +18,6 @@ export default function FormularioPedido({
     evento.preventDefault();
     const resultado = onAgregar(cilindro, Number(cantidad));
     if (resultado?.ok) {
-      // Se deja listo para agregar otro cilindro
       setCilindro('');
       setCantidad('1');
     }

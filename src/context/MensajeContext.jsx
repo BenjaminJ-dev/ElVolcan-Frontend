@@ -1,6 +1,3 @@
-// src/context/MensajeContext.jsx
-// Estado global del banner de avisos (error o éxito) que se muestra arriba
-// de toda la página. Reemplaza a la antigua función mostrarMensaje().
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 
 const MensajeContext = createContext(null);

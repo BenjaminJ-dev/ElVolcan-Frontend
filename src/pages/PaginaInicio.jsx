@@ -1,4 +1,3 @@
-// src/pages/PaginaInicio.jsx  (ruta pública: /)
 import { useNavigate } from 'react-router-dom';
 import Button from 'react-bootstrap/Button';
 import imagenCamion from '../assets/camion-gas.svg';
@@ -13,7 +12,7 @@ export default function PaginaInicio() {
         <p>Distribuidora de gas a domicilio en Chillán y cercanías</p>
         <img
           src={imagenCamion}
-          alt="Camión repartidor de Gas El Volcán"
+          alt="Camión de reparto de gas"
           className="img-fluid mb-3 imagen-camion"
         />
         <div>
