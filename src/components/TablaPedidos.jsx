@@ -1,0 +1,141 @@
+import Table from 'react-bootstrap/Table';
+import Badge from 'react-bootstrap/Badge';
+import Button from 'react-bootstrap/Button';
+import { ESTADOS, formatearPesos } from '../constantes';
+import { calcularTotalPedido, sePuedeCancelar, siguienteEstado } from '../services/reglasPedido';
+
+const COLOR_ESTADO = {
+  [ESTADOS.PENDIENTE]: 'warning',
+  [ESTADOS.EN_CAMINO]: 'info',
+  [ESTADOS.ENTREGADO]: 'success',
+  [ESTADOS.CANCELADO]: 'danger',
+};
+
+function EtiquetaEstado({ estado }) {
+  const textoOscuro = estado === ESTADOS.PENDIENTE || estado === ESTADOS.EN_CAMINO;
+  return (
+    <Badge bg={COLOR_ESTADO[estado]} text={textoOscuro ? 'dark' : undefined}>
+      {estado}
+    </Badge>
+  );
+}
+
+export default function TablaPedidos({
+  pedidos,
+  modo = 'cliente',
+  onAvanzar,
+  onCancelarItem,
+  onCancelarPedido,
+  onVerDetalle,
+  procesando = false,
+}) {
+  const esOperador = modo === 'operador' || modo === 'admin';
+
+  const confirmar = (texto, accion) => {
+    if (window.confirm(texto)) {
+      accion();
+    }
+  };
+
+  return (
+    <Table responsive hover className="align-middle">
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          {esOperador && <th>Cliente</th>}
+          {esOperador && <th>Dirección</th>}
+          <th>Productos</th>
+          <th>Total</th>
+          <th>Estado</th>
+          {onVerDetalle && <th>Detalle</th>}
+          {esOperador && onAvanzar && <th>Avanzar</th>}
+          {onCancelarPedido && <th>Cancelar</th>}
+        </tr>
+      </thead>
+      <tbody>
+        {pedidos.map((pedido) => {
+          const puedeCancelar = sePuedeCancelar(pedido);
+          const siguiente = siguienteEstado(pedido.estado);
+
+          return (
+            <tr key={pedido.id}>
+              <td>{pedido.fecha}</td>
+              {esOperador && <td>{pedido.nombre}<div className="text-muted small">{pedido.telefono}</div></td>}
+              {esOperador && <td>{pedido.direccion}</td>}
+              <td>
+                <ul className="list-unstyled mb-0">
+                  {pedido.items.map((item, indice) => {
+                    const nombre = item.nombre ?? item.cilindro;
+                    return (
+                      <li key={item.cilindro} className="mb-1">
+                        <span className={item.cancelado ? 'text-decoration-line-through text-muted' : ''}>
+                          {item.cantidad}×{nombre}
+                        </span>
+                        {puedeCancelar && !item.cancelado && (
+                          <Button
+                            size="sm"
+                            variant="outline-danger"
+                            disabled={procesando}
+                            className="ms-2 py-0"
+                            aria-label={`Cancelar ${nombre} del pedido`}
+                            onClick={() =>
+                              confirmar(`¿Seguro que quieres cancelar ${nombre}?`, () =>
+                                onCancelarItem(pedido.id, modo === 'cliente' || item.id != null ? (item.id ?? indice) : indice),
+                              )
+                            }
+                          >
+                            Cancelar ítem
+                          </Button>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </td>
+              <td>{formatearPesos(calcularTotalPedido(pedido))}</td>
+              <td><EtiquetaEstado estado={pedido.estado} /></td>
+              {onVerDetalle && (
+                <td>
+                  <Button
+                    size="sm"
+                    variant="outline-primary"
+                    disabled={procesando}
+                    onClick={() => onVerDetalle(pedido.id)}
+                  >
+                    Ver detalle
+                  </Button>
+                </td>
+              )}
+              {esOperador && onAvanzar && (
+                <td>
+                  {siguiente ? (
+                    <Button size="sm" variant="primary" disabled={procesando}
+                      onClick={() => confirmar(`¿Marcar el pedido #${pedido.id} como ${siguiente}?`, () => onAvanzar(pedido.id))}>
+                      Marcar {siguiente.toLowerCase()}
+                    </Button>
+                  ) : (
+                    '—'
+                  )}
+                </td>
+              )}
+              {onCancelarPedido && <td>
+                <Button
+                  size="sm"
+                  variant="danger"
+                  disabled={!puedeCancelar || procesando}
+                  onClick={() =>
+                    confirmar('¿Seguro que quieres cancelar el pedido completo?', () =>
+                      onCancelarPedido(pedido.id),
+                    )
+                  }
+                >
+                  Cancelar pedido
+                </Button>
+              </td>}
+            </tr>
+          );
+        })}
+      </tbody>
+    </Table>
+  );
+}
