@@ -2,6 +2,8 @@
 
 Interfaz React para consultar cilindros de gas, comprar y seguir pedidos y operar funciones administrativas. Consume la API REST del proyecto backend.
 
+Repositorio: <https://github.com/BenjaminJ-dev/ElVolcan-Frontend>.
+
 ## Tecnologías y requisitos
 
 React 19, Vite 8, React Router, Axios, React Bootstrap y Vitest. Se requiere Node.js compatible con Vite 8 (probado con Node 24), npm y el backend iniciado en 127.0.0.1:8080.
@@ -30,7 +32,7 @@ Las dos pruebas de integración con API real se omiten en `npm test`. Para ejecu
 | Operador | Consultar y avanzar pedidos, cancelar pendientes, ver inventario, reponer o ajustar stock y consultar movimientos manuales. |
 | Administrador | Indicadores, gestión de productos y usuarios, consulta de pedidos, inventario, reposición, ajuste y movimientos. |
 
-El backend verifica los permisos. Al recargar, la sesión se valida con `/auth/me`; Axios intenta renovar un access token vencido. El carrito temporal usa `sessionStorage`.
+El backend verifica los permisos. Al recargar, la sesión se valida con `/auth/me`; Axios intenta renovar un access token vencido. Tras iniciar sesión, la aplicación vuelve a la ruta que se había solicitado solo si el rol puede acceder a ella; en caso contrario lleva al panel propio del rol. El carrito temporal usa `sessionStorage`.
 
 ## Estructura
 
